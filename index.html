@@ -86,7 +86,7 @@
             display: flex; flex-direction: column; align-items: center; justify-content: center;
         }
         .scratch-box {
-            position: relative; width: 300px; height: 300px;
+            position: relative; width: 250px; height: 350px; /* อัตราส่วน 5:7 */
             border: 8px solid white; border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.15); overflow: hidden;
         }
@@ -210,7 +210,7 @@
         <div class="scratch-container">
             <div class="scratch-box">
                 <img src="photo7.jpg" style="width:100%; height:100%; object-fit:cover;">
-                <canvas id="scratchCanvas" width="300" height="300" style="position:absolute; top:0; left:0; cursor:pointer;"></canvas>
+                <canvas id="scratchCanvas" width="250" height="350" style="position:absolute; top:0; left:0; cursor:pointer;"></canvas>
             </div>
             <div class="scratch-text">ลองขูดดูสิ</div>
         </div>
@@ -334,7 +334,7 @@
         let scratchTriggered = false;
         function startScratch() {
             const c = document.getElementById('scratchCanvas'); const ctx = c.getContext('2d');
-            ctx.fillStyle = '#ffacc5'; ctx.fillRect(0,0,300,300);
+            ctx.fillStyle = '#ffacc5'; ctx.fillRect(0,0,250,350); /* ปรับตามขนาดแคนวาสใหม่ */
             
             let isDrawing = false;
             function scratch(x,y) {
@@ -343,10 +343,10 @@
             }
             function checkScratchProgress() {
                 if (scratchTriggered) return;
-                const d = ctx.getImageData(0,0,300,300).data;
+                const d = ctx.getImageData(0,0,250,350).data; /* ปรับตามขนาดแคนวาสใหม่ */
                 let cleared = 0;
                 for(let i=3; i<d.length; i+=4) if(d[i]===0) cleared++;
-                if(cleared/(300*300) >= 0.8) { 
+                if(cleared/(250*350) >= 0.8) { /* ปรับตามขนาดแคนวาสใหม่ */
                     scratchTriggered = true;
                     setTimeout(() => goTo('page4'), 5000);
                 }
